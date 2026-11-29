@@ -280,7 +280,7 @@ The extension interface is available in **9 languages**:
 - **No data collection**: We don't collect, store, or transmit any personal data
 - **No analytics**: No tracking, no cookies, no telemetry
 - **No network requests**: The extension works entirely offline
-- **Open source**: You can [inspect every line of code](https://github.com/jaem1n207/synchronize-tab-scrolling)
+- **Source available**: You can [inspect the code on GitHub](https://github.com/jaem1n207/synchronize-tab-scrolling) under the terms in [LICENSE](./LICENSE).
 
 This extension only accesses tabs you explicitly select for syncing, and all data stays on your device.
 
@@ -303,4 +303,4 @@ Want to contribute? Check out our [Contributing Guide](./CONTRIBUTING.md) for de
 
 ## License
 
-MIT License. See [LICENSE](./LICENSE) for details.
+Source Available License. See [LICENSE](./LICENSE) for the terms.
