@@ -29,18 +29,18 @@ export function FeaturesSection() {
 
   return (
     <SectionContainer id="features">
-      <h2 className="mb-12 text-center text-2xl font-bold text-foreground md:text-3xl">
+      <h2 className="text-2xl text-foreground font-bold mb-12 text-center md:text-3xl">
         {t.features.title}
       </h2>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="gap-6 grid grid-cols-1 lg:grid-cols-3 sm:grid-cols-2">
         {t.features.items.map((feature, i) => {
           const Icon = FEATURE_ICONS[i];
           const description = feature.description.replace('{modifier}', modifier.name);
           return (
             <motion.div
               key={feature.title}
-              className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-md"
+              className="p-6 border border-border rounded-xl bg-card transition-all hover:border-primary/30 hover:shadow-md"
               initial={{ opacity: 0, y: 16 }}
               transition={{
                 duration: ANIMATION_DURATIONS.slow,
@@ -50,9 +50,9 @@ export function FeaturesSection() {
               viewport={{ once: true, margin: '-40px' }}
               whileInView={{ opacity: 1, y: 0 }}
             >
-              <Icon className="mb-3 size-8 text-primary" />
-              <h3 className="mb-1 text-base font-semibold text-card-foreground">{feature.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
+              <Icon className="text-primary mb-3 size-8" />
+              <h3 className="text-base text-card-foreground font-semibold mb-1">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
             </motion.div>
           );
         })}

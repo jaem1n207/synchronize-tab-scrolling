@@ -6,9 +6,9 @@ export function ProblemSection() {
 
   return (
     <SectionContainer className="flex flex-col items-center justify-center">
-      <div className="mx-auto max-w-3xl text-center">
-        <div aria-hidden="true" className="mx-auto mb-8 h-px w-16 bg-border" />
-        <p className="text-xl font-medium leading-relaxed text-foreground md:text-2xl lg:text-3xl">
+      <div className="mx-auto text-center max-w-3xl">
+        <div aria-hidden="true" className="mx-auto mb-8 bg-border h-px w-16" />
+        <p className="text-xl text-foreground leading-relaxed font-medium lg:text-3xl md:text-2xl">
           {t.problem.text}
         </p>
       </div>

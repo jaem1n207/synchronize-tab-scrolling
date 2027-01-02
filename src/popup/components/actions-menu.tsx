@@ -144,10 +144,10 @@ export function ActionsMenu({
           {sameDomainFilter && (
             <span
               aria-hidden="true"
-              className="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"
+              className="rounded-full bg-primary h-2 w-2 absolute -right-1 -top-1"
             />
           )}
-          <div className="flex items-center gap-0.5">
+          <div className="flex gap-0.5 items-center">
             <Kbd>{modKey}</Kbd>
             <Kbd>K</Kbd>
           </div>
@@ -158,7 +158,7 @@ export function ActionsMenu({
           <PopoverContent
             asChild
             align="end"
-            className="w-80 p-0"
+            className="p-0 w-80"
             side="top"
             sideOffset={8}
             onCloseAutoFocus={(e) => {
@@ -189,15 +189,15 @@ export function ActionsMenu({
                       disabled={isSyncMutationPending || (!isSyncActive && selectedCount < 2)}
                       onSelect={handleSyncAction}
                     >
-                      <div className="flex items-center gap-2 flex-1">
+                      <div className="flex flex-1 gap-2 items-center">
                         {isSyncActive ? (
-                          <IconPause aria-hidden="true" className="w-4 h-4" />
+                          <IconPause aria-hidden="true" className="h-4 w-4" />
                         ) : (
-                          <IconPlay aria-hidden="true" className="w-4 h-4" />
+                          <IconPlay aria-hidden="true" className="h-4 w-4" />
                         )}
                         <span>{isSyncActive ? t('stopSync') : t('startSync')}</span>
                       </div>
-                      <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                      <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                         <Kbd>{modKey}</Kbd>
                         <Kbd>S</Kbd>
                       </div>
@@ -214,13 +214,13 @@ export function ActionsMenu({
                         disabled={shortcutSettingsResult.status === 'opening'}
                         onSelect={handleOpenShortcutSettings}
                       >
-                        <div className="flex min-w-0 flex-1 items-center gap-2">
+                        <div className="flex flex-1 gap-2 min-w-0 items-center">
                           <IconKeyboard aria-hidden="true" className="h-4 w-4" />
                           <span className="min-w-0 break-words">
                             {t('quickSyncShortcutAssignedSummary', shortcut.label)}
                           </span>
                         </div>
-                        <span className="shrink-0 text-xs text-muted-foreground">
+                        <span className="text-xs text-muted-foreground shrink-0">
                           {t('reassignQuickSyncShortcut')}
                         </span>
                       </CommandItem>
@@ -238,16 +238,16 @@ export function ActionsMenu({
                         }, 0);
                       }}
                     >
-                      <div className="flex items-center gap-2 flex-1">
-                        <IconLink2 aria-hidden="true" className="w-4 h-4" />
+                      <div className="flex flex-1 gap-2 items-center">
+                        <IconLink2 aria-hidden="true" className="h-4 w-4" />
                         <span>{t('autoSyncSameUrl')}</span>
                         {autoSyncEnabled && autoSyncTabCount != null && autoSyncTabCount > 0 && (
-                          <span className="ml-1 px-1.5 py-0.5 text-xs bg-primary/10 text-primary rounded-full">
+                          <span className="text-xs text-primary ml-1 px-1.5 py-0.5 rounded-full bg-primary/10">
                             {autoSyncTabCount}
                           </span>
                         )}
                       </div>
-                      {autoSyncEnabled && <IconCheck aria-hidden="true" className="w-4 h-4" />}
+                      {autoSyncEnabled && <IconCheck aria-hidden="true" className="h-4 w-4" />}
                     </CommandItem>
                     <CommandItem
                       onSelect={() => {
@@ -255,11 +255,11 @@ export function ActionsMenu({
                         onOpenChange(false);
                       }}
                     >
-                      <div className="flex items-center gap-2 flex-1">
-                        <IconShieldOff aria-hidden="true" className="w-4 h-4" />
+                      <div className="flex flex-1 gap-2 items-center">
+                        <IconShieldOff aria-hidden="true" className="h-4 w-4" />
                         <span>{t('manageExcludedDomains')}</span>
                         {excludedDomainsCount > 0 && (
-                          <span className="ml-1 px-1.5 py-0.5 text-xs bg-muted text-muted-foreground rounded-full">
+                          <span className="text-xs text-muted-foreground ml-1 px-1.5 py-0.5 rounded-full bg-muted">
                             {excludedDomainsCount}
                           </span>
                         )}
@@ -276,13 +276,13 @@ export function ActionsMenu({
                         onSameDomainFilterChange(!sameDomainFilter);
                       }}
                     >
-                      <div className="flex items-center gap-2 flex-1">
-                        <IconFilter aria-hidden="true" className="w-4 h-4" />
+                      <div className="flex flex-1 gap-2 items-center">
+                        <IconFilter aria-hidden="true" className="h-4 w-4" />
                         <span>{t('sameDomainOnly')}</span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        {sameDomainFilter && <IconCheck aria-hidden="true" className="w-4 h-4" />}
-                        <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                      <div className="flex gap-2 items-center">
+                        {sameDomainFilter && <IconCheck aria-hidden="true" className="h-4 w-4" />}
+                        <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                           <Kbd>{modKey}</Kbd>
                           <Kbd>D</Kbd>
                         </div>
@@ -295,20 +295,20 @@ export function ActionsMenu({
                   {/* Selection Controls */}
                   <CommandGroup heading={t('selectionHeading')}>
                     <CommandItem disabled={isSyncActive} onSelect={onToggleAllTabs}>
-                      <div className="flex items-center gap-2 flex-1">
+                      <div className="flex flex-1 gap-2 items-center">
                         {selectedCount > 0 ? (
                           <>
-                            <IconX aria-hidden="true" className="w-4 h-4" />
+                            <IconX aria-hidden="true" className="h-4 w-4" />
                             <span>{t('clearAllSelections')}</span>
                           </>
                         ) : (
                           <>
-                            <IconCheck aria-hidden="true" className="w-4 h-4" />
+                            <IconCheck aria-hidden="true" className="h-4 w-4" />
                             <span>{t('selectAllTabs')}</span>
                           </>
                         )}
                       </div>
-                      <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                      <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                         <Kbd>{modKey}</Kbd>
                         <Kbd>{shiftKey}</Kbd>
                         <Kbd>X</Kbd>
@@ -325,14 +325,14 @@ export function ActionsMenu({
                         onSortChange('similarity');
                       }}
                     >
-                      <div className="flex items-center gap-2 flex-1">
+                      <div className="flex flex-1 gap-2 items-center">
                         {sortBy === 'similarity' && (
-                          <IconCheck aria-hidden="true" className="w-4 h-4" />
+                          <IconCheck aria-hidden="true" className="h-4 w-4" />
                         )}
-                        <IconArrowUpDown aria-hidden="true" className="w-4 h-4" />
+                        <IconArrowUpDown aria-hidden="true" className="h-4 w-4" />
                         <span>{t('sortSimilarity')}</span>
                       </div>
-                      <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                      <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                         <Kbd>{modKey}</Kbd>
                         <Kbd>1</Kbd>
                       </div>
@@ -342,14 +342,14 @@ export function ActionsMenu({
                         onSortChange('recent');
                       }}
                     >
-                      <div className="flex items-center gap-2 flex-1">
+                      <div className="flex flex-1 gap-2 items-center">
                         {sortBy === 'recent' && (
-                          <IconCheck aria-hidden="true" className="w-4 h-4" />
+                          <IconCheck aria-hidden="true" className="h-4 w-4" />
                         )}
-                        <IconArrowUpDown aria-hidden="true" className="w-4 h-4" />
+                        <IconArrowUpDown aria-hidden="true" className="h-4 w-4" />
                         <span>{t('sortRecent')}</span>
                       </div>
-                      <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                      <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                         <Kbd>{modKey}</Kbd>
                         <Kbd>2</Kbd>
                       </div>

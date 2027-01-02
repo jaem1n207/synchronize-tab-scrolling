@@ -105,19 +105,19 @@ export function QuickSyncRecentOutcome({
 
   return (
     <aside
-      className="flex items-start gap-2 rounded-lg border border-amber-700/30 bg-amber-50 px-3 py-2.5 text-amber-950 dark:border-amber-400/40 dark:bg-amber-950/30 dark:text-amber-100"
+      className="text-amber-950 px-3 py-2.5 border border-amber-700/30 rounded-lg bg-amber-50 flex gap-2 items-start dark:text-amber-100 dark:border-amber-400/40 dark:bg-amber-950/30"
       role="alert"
     >
-      <IconAlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-      <div className="min-w-0 flex-1">
+      <IconAlertTriangle aria-hidden="true" className="mt-0.5 shrink-0 h-4 w-4" />
+      <div className="flex-1 min-w-0">
         <p className="text-sm font-medium">{copy.title}</p>
         {copy.supportingText === undefined ? null : (
-          <p className="mt-0.5 text-xs">{copy.supportingText}</p>
+          <p className="text-xs mt-0.5">{copy.supportingText}</p>
         )}
       </div>
       <Button
         aria-label={t('dismiss')}
-        className="h-7 w-7 shrink-0 text-current hover:bg-amber-950/10 dark:hover:bg-amber-50/10"
+        className="text-current shrink-0 h-7 w-7 hover:bg-amber-950/10 dark:hover:bg-amber-50/10"
         disabled={isDismissing}
         size="icon"
         type="button"

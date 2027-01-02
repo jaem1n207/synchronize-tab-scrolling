@@ -59,11 +59,11 @@ export function InstallButtons({ variant = 'hero', position }: InstallButtonsPro
   const PrimaryIcon = primaryBrowser.icon;
 
   return (
-    <div className={cn('flex flex-col items-center gap-3', isHero ? 'gap-4' : 'gap-2')}>
+    <div className={cn('flex flex-col gap-3 items-center', isHero ? 'gap-4' : 'gap-2')}>
       <motion.a
         className={cn(
-          'inline-flex items-center justify-center gap-2 rounded-lg bg-primary font-semibold text-primary-foreground shadow-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-          isHero ? 'px-7 py-3.5 text-base' : 'px-5 py-2 text-sm',
+          'text-primary-foreground font-semibold rounded-lg bg-primary inline-flex gap-2 ring-offset-background shadow-sm transition-colors items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+          isHero ? 'text-base px-7 py-3.5' : 'text-sm px-5 py-2',
         )}
         data-umami-event="install-primary"
         data-umami-event-browser={primaryBrowser.label}
@@ -80,16 +80,16 @@ export function InstallButtons({ variant = 'hero', position }: InstallButtonsPro
       </motion.a>
 
       {isHero && secondaryBrowsers.length > 0 && (
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="text-sm text-muted-foreground flex gap-2 items-center">
           <span>{t.common.alsoAvailableOn}</span>
-          <div className="flex items-center gap-1.5">
+          <div className="flex gap-1.5 items-center">
             {secondaryBrowsers.map((browser) => {
               const Icon = browser.icon;
               return (
                 <a
                   key={browser.key}
                   aria-label={t.common.addTo.replace('{browser}', browser.label)}
-                  className="rounded-md p-1.5 ring-offset-background transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="p-1.5 rounded-md ring-offset-background transition-colors focus-visible:outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   data-umami-event="install-secondary"
                   data-umami-event-browser={browser.label}
                   data-umami-event-position={position}

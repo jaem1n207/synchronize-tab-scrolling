@@ -135,10 +135,10 @@ export function ContextualHintToast({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           aria-label={title}
           className={cn(
-            'fixed bottom-6 right-6 z-[2147483647]',
+            'bottom-6 right-6 fixed z-[2147483647]',
             'w-[min(360px,calc(100vw-32px))]',
-            'max-h-[90vh] overflow-y-auto overscroll-contain',
-            'rounded-lg border bg-background/95 backdrop-blur-xl border-border/60 shadow-2xl',
+            'overscroll-contain max-h-[90vh] overflow-y-auto',
+            'border border-border/60 rounded-lg bg-background/95 shadow-2xl backdrop-blur-xl',
             'p-4',
             'pointer-events-auto',
             className,
@@ -158,17 +158,17 @@ export function ContextualHintToast({
           )}
           onClick={(event) => event.stopPropagation()}
         >
-          <div className="flex items-start gap-3">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center pointer-events-none">
+          <div className="flex gap-3 items-start">
+            <div className="rounded-full bg-primary/10 flex flex-shrink-0 h-10 w-10 pointer-events-none items-center justify-center">
               {isUrlSyncHint ? (
-                <IconLink2 className="w-5 h-5 text-primary" />
+                <IconLink2 className="text-primary h-5 w-5" />
               ) : (
-                <IconMousePointer2 className="w-5 h-5 text-primary" />
+                <IconMousePointer2 className="text-primary h-5 w-5" />
               )}
             </div>
-            <div className="min-w-0 flex-1">
-              <h4 className="text-sm font-medium text-foreground">{title}</h4>
-              <div className="mt-2 space-y-1 text-xs text-muted-foreground">
+            <div className="flex-1 min-w-0">
+              <h4 className="text-sm text-foreground font-medium">{title}</h4>
+              <div className="text-xs text-muted-foreground mt-2 space-y-1">
                 {copy.bodyKeys.map((key) => (
                   <p key={key}>{t(key)}</p>
                 ))}
@@ -183,11 +183,11 @@ export function ContextualHintToast({
           </div>
 
           {isUrlSyncHint ? (
-            <div className="mt-4 grid gap-2">
+            <div className="mt-4 gap-2 grid">
               <Button className="w-full" size="sm" onClick={handleOpenSettings}>
                 {t('contextualHintChangeSettingAction')}
               </Button>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="gap-2 grid grid-cols-2">
                 <Button size="sm" variant="outline" onClick={handleTemporaryDismiss}>
                   {t('contextualHintShowLaterAction')}
                 </Button>
@@ -209,10 +209,10 @@ export function ContextualHintToast({
             </div>
           )}
 
-          <div className="mt-3 h-1 bg-muted rounded-full overflow-hidden">
+          <div className="mt-3 rounded-full bg-muted h-1 overflow-hidden">
             <motion.div
               animate={{ scaleX: 0 }}
-              className="h-full bg-primary/50 origin-left"
+              className="bg-primary/50 h-full origin-left"
               initial={{ scaleX: 1 }}
               transition={{ duration: autoDismissDelayMs / 1000, ease: 'linear' }}
             />

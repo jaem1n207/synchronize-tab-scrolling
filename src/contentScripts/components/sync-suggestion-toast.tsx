@@ -119,10 +119,10 @@ export function SyncSuggestionToast({
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className={cn(
-            'fixed bottom-6 right-6 z-[2147483647]',
-            'min-w-[320px] max-w-sm w-full',
+            'bottom-6 right-6 fixed z-[2147483647]',
+            'max-w-sm min-w-[320px] w-full',
             'max-h-[90vh] overflow-y-auto',
-            'rounded-lg border bg-background/95 backdrop-blur-xl border-border/60 shadow-2xl',
+            'border border-border/60 rounded-lg bg-background/95 shadow-2xl backdrop-blur-xl',
             'p-4',
             'pointer-events-auto',
             className,
@@ -142,38 +142,38 @@ export function SyncSuggestionToast({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-start gap-3">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center pointer-events-none">
-              <IconLink2 className="w-5 h-5 text-primary" />
+          <div className="flex gap-3 items-start">
+            <div className="rounded-full bg-primary/10 flex flex-shrink-0 h-10 w-10 pointer-events-none items-center justify-center">
+              <IconLink2 className="text-primary h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0 pointer-events-none">
               {/* Line 1: Title (no truncation) */}
-              <h4 className="font-medium text-sm text-foreground">
+              <h4 className="text-sm text-foreground font-medium">
                 {t(getSyncSuggestionTitleKey(suggestion), String(suggestion.tabCount))}
               </h4>
               {/* Line 2: Tab titles (no truncation) */}
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground mt-1">
                 {suggestion.tabTitles.slice(0, 2).join(', ')}
                 {suggestion.tabTitles.length > 2 && ` +${suggestion.tabTitles.length - 2}`}
               </p>
               {/* Line 3+: URL (no truncation, wrap to multiple lines) */}
-              <p className="mt-1 text-xs text-muted-foreground/70 break-all">
+              <p className="text-xs text-muted-foreground/70 mt-1 break-all">
                 {suggestion.normalizedUrl}
               </p>
               {/* Warning when accepting will replace an active sync */}
               {suggestion.hasExistingSync && (
-                <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                <p className="text-xs text-amber-600 mt-1 dark:text-amber-400">
                   {t('existingSyncWarning', String(suggestion.existingSyncTabCount ?? 0))}
                 </p>
               )}
             </div>
             <button
               aria-label={t('dismiss')}
-              className="flex-shrink-0 p-1 rounded-md hover:bg-muted transition-colors"
+              className="p-1 rounded-md flex-shrink-0 transition-colors hover:bg-muted"
               type="button"
               onClick={handleReject}
             >
-              <IconX className="w-4 h-4 text-muted-foreground" />
+              <IconX className="text-muted-foreground h-4 w-4" />
             </button>
           </div>
 
@@ -189,7 +189,7 @@ export function SyncSuggestionToast({
 
           {onPermanentExcludeRef.current && (
             <button
-              className="mt-2 w-full text-center text-xs text-muted-foreground/70 hover:text-muted-foreground transition-colors py-1"
+              className="text-xs text-muted-foreground/70 mt-2 py-1 text-center w-full transition-colors hover:text-muted-foreground"
               type="button"
               onClick={() => {
                 if (timerRef.current) {
@@ -204,10 +204,10 @@ export function SyncSuggestionToast({
           )}
 
           {/* Progress bar for auto-dismiss */}
-          <div className="mt-3 h-1 bg-muted rounded-full overflow-hidden">
+          <div className="mt-3 rounded-full bg-muted h-1 overflow-hidden">
             <motion.div
               animate={{ scaleX: 0 }}
-              className="h-full bg-primary/50 origin-left"
+              className="bg-primary/50 h-full origin-left"
               initial={{ scaleX: 1 }}
               transition={{ duration: AUTO_DISMISS_DELAY_MS / 1000, ease: 'linear' }}
             />
@@ -278,10 +278,10 @@ export function AddTabToSyncToast({
         <motion.div
           animate={{ opacity: 1, y: 0, scale: 1 }}
           className={cn(
-            'fixed bottom-6 right-6 z-[2147483647]',
-            'min-w-[320px] max-w-sm w-full',
+            'bottom-6 right-6 fixed z-[2147483647]',
+            'max-w-sm min-w-[320px] w-full',
             'max-h-[90vh] overflow-y-auto',
-            'rounded-lg border bg-background/95 backdrop-blur-xl border-border/60 shadow-2xl',
+            'border border-border/60 rounded-lg bg-background/95 shadow-2xl backdrop-blur-xl',
             'p-4',
             'pointer-events-auto',
             className,
@@ -301,36 +301,36 @@ export function AddTabToSyncToast({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-start gap-3">
-            <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center pointer-events-none">
-              <IconPlus className="w-5 h-5 text-primary" />
+          <div className="flex gap-3 items-start">
+            <div className="rounded-full bg-primary/10 flex flex-shrink-0 h-10 w-10 pointer-events-none items-center justify-center">
+              <IconPlus className="text-primary h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0 pointer-events-none">
               {/* Line 1: Title (no truncation) */}
-              <h4 className="font-medium text-sm text-foreground">
+              <h4 className="text-sm text-foreground font-medium">
                 {t(getAddTabSuggestionTitleKey(suggestion))}
               </h4>
-              <p className="mt-1 text-xs text-muted-foreground">{t('addTabToCurrentSyncBody')}</p>
+              <p className="text-xs text-muted-foreground mt-1">{t('addTabToCurrentSyncBody')}</p>
               {/* Line 3: Tab title (no truncation) */}
-              <p className="mt-1 text-xs text-muted-foreground">{suggestion.tabTitle}</p>
+              <p className="text-xs text-muted-foreground mt-1">{suggestion.tabTitle}</p>
               {/* Line 4+: URL (no truncation, wrap to multiple lines) */}
-              <p className="mt-1 text-xs text-muted-foreground/70 break-all">
+              <p className="text-xs text-muted-foreground/70 mt-1 break-all">
                 {suggestion.normalizedUrl}
               </p>
               {/* Warning about manual offsets reset */}
               {suggestion.hasManualOffsets && (
-                <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+                <p className="text-xs text-amber-600 mt-1 dark:text-amber-400">
                   {t('warningResetScrollOffsets')}
                 </p>
               )}
             </div>
             <button
               aria-label={t('dismiss')}
-              className="flex-shrink-0 p-1 rounded-md hover:bg-muted transition-colors"
+              className="p-1 rounded-md flex-shrink-0 transition-colors hover:bg-muted"
               type="button"
               onClick={handleReject}
             >
-              <IconX className="w-4 h-4 text-muted-foreground" />
+              <IconX className="text-muted-foreground h-4 w-4" />
             </button>
           </div>
 
@@ -346,7 +346,7 @@ export function AddTabToSyncToast({
 
           {onPermanentExcludeRef.current && (
             <button
-              className="mt-2 w-full text-center text-xs text-muted-foreground/70 hover:text-muted-foreground transition-colors py-1"
+              className="text-xs text-muted-foreground/70 mt-2 py-1 text-center w-full transition-colors hover:text-muted-foreground"
               type="button"
               onClick={() => {
                 if (timerRef.current) {
@@ -361,10 +361,10 @@ export function AddTabToSyncToast({
           )}
 
           {/* Progress bar for auto-dismiss */}
-          <div className="mt-3 h-1 bg-muted rounded-full overflow-hidden">
+          <div className="mt-3 rounded-full bg-muted h-1 overflow-hidden">
             <motion.div
               animate={{ scaleX: 0 }}
-              className="h-full bg-primary/50 origin-left"
+              className="bg-primary/50 h-full origin-left"
               initial={{ scaleX: 1 }}
               transition={{ duration: AUTO_DISMISS_DELAY_MS / 1000, ease: 'linear' }}
             />

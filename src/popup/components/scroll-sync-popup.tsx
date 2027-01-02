@@ -37,21 +37,21 @@ function PopupSessionSkeleton() {
     <div
       aria-atomic="true"
       aria-live="polite"
-      className="flex min-h-0 flex-1 flex-col gap-3"
+      className="flex flex-1 flex-col gap-3 min-h-0"
       role="status"
     >
       <span className="sr-only">{t('loading')}</span>
       <div
         aria-hidden="true"
-        className="h-6 w-36 animate-pulse rounded-md bg-muted motion-reduce:animate-none"
+        className="rounded-md bg-muted h-6 w-36 animate-pulse motion-reduce:animate-none"
       />
       <div
         aria-hidden="true"
-        className="h-12 animate-pulse rounded-lg bg-muted/70 motion-reduce:animate-none"
+        className="rounded-lg bg-muted/70 h-12 animate-pulse motion-reduce:animate-none"
       />
       <div
         aria-hidden="true"
-        className="min-h-0 flex-1 animate-pulse rounded-lg bg-muted/50 motion-reduce:animate-none"
+        className="rounded-lg bg-muted/50 flex-1 min-h-0 animate-pulse motion-reduce:animate-none"
       />
     </div>
   );
@@ -62,12 +62,12 @@ function ManualSyncStateError({ onRetry }: { onRetry: () => Promise<void> }) {
     <section
       aria-atomic="true"
       aria-live="assertive"
-      className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3"
+      className="flex flex-1 flex-col gap-3 min-h-0 items-center justify-center"
       role="alert"
     >
       <p>{t('manualSyncStateUnavailable')}</p>
       <button
-        className="focus-visible:ring-ring rounded-md px-3 py-2 focus-visible:ring-2 focus-visible:outline-none"
+        className="px-3 py-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         type="button"
         onClick={() => {
           void onRetry();
@@ -109,10 +109,10 @@ function InactiveSyncPicker({
   onToggleTab,
 }: InactiveSyncPickerProps) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
+    <div className="flex flex-1 flex-col gap-3 min-h-0">
       <section
         aria-labelledby="tab-selection-heading"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden"
+        className="flex flex-1 flex-col min-h-0 overflow-hidden"
       >
         <TabCommandPalette
           ref={searchInputRef}
@@ -318,23 +318,23 @@ export function ScrollSyncPopup() {
 
   return (
     <div
-      className="w-480px h-600px flex flex-col relative"
+      className="flex flex-col h-600px w-480px relative"
       role="none"
       onClick={handleContainerClick}
     >
       {error && (
-        <div className="absolute top-0 left-0 right-0 z-50 p-4">
+        <div className="p-4 left-0 right-0 top-0 absolute z-50">
           <ErrorNotification error={error} onDismiss={dismissError} />
         </div>
       )}
 
       {session.warning === 'cleanup-incomplete' && !isActive && (
-        <div aria-live="polite" className="absolute top-0 left-0 right-0 z-40 p-4" role="alert">
+        <div aria-live="polite" className="p-4 left-0 right-0 top-0 absolute z-40" role="alert">
           {t('syncCleanupIncomplete')}
         </div>
       )}
 
-      <div className="flex-1 p-4 gap-3 overflow-hidden flex flex-col min-h-0">
+      <div className="p-4 flex flex-1 flex-col gap-3 min-h-0 overflow-hidden">
         {recentQuickSyncOutcome === undefined ? null : (
           <QuickSyncRecentOutcome
             outcome={recentQuickSyncOutcome}
@@ -398,7 +398,7 @@ export function ScrollSyncPopup() {
             />
 
             {isInactive ? (
-              <div className="flex shrink-0 items-center justify-end gap-2">
+              <div className="flex shrink-0 gap-2 items-center justify-end">
                 <SyncControlButtons
                   hasConnectionError={false}
                   isActive={false}

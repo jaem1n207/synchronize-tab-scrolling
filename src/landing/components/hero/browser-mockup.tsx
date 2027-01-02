@@ -29,7 +29,7 @@ export function BrowserMockup({
       <motion.div
         animate={{ opacity: isActive ? 0.8 : 0 }}
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-1 rounded-2xl bg-primary/20 blur-xl"
+        className="rounded-2xl bg-primary/20 pointer-events-none absolute blur-xl -inset-1"
         initial={false}
         transition={{
           duration: ANIMATION_DURATIONS.slow,
@@ -39,28 +39,28 @@ export function BrowserMockup({
 
       <div
         className={cn(
-          'relative overflow-hidden rounded-xl border border-border bg-card shadow-lg transition-shadow duration-300',
+          'border border-border rounded-xl bg-card shadow-lg transition-shadow duration-300 relative overflow-hidden',
           isActive && 'ring-2 ring-primary/50',
         )}
       >
-        <div className="flex items-center gap-2 border-b border-border/60 bg-muted/40 px-3 py-2">
+        <div className="px-3 py-2 border-b border-border/60 bg-muted/40 flex gap-2 items-center">
           <div aria-hidden="true" className="flex gap-1.5">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: '#FF5F57' }} />
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: '#FEBC2E' }} />
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: '#28C840' }} />
+            <span className="rounded-full h-2 w-2" style={{ backgroundColor: '#FF5F57' }} />
+            <span className="rounded-full h-2 w-2" style={{ backgroundColor: '#FEBC2E' }} />
+            <span className="rounded-full h-2 w-2" style={{ backgroundColor: '#28C840' }} />
           </div>
 
-          <div className="ml-2 inline-flex items-center rounded-t-md border-b-2 border-primary/50 bg-background/70 px-3 py-1">
-            <span className="max-w-32 truncate text-xs font-medium text-foreground/80">
+          <div className="ml-2 px-3 py-1 border-b-2 border-primary/50 rounded-t-md bg-background/70 inline-flex items-center">
+            <span className="text-xs text-foreground/80 font-medium max-w-32 truncate">
               {title}
             </span>
           </div>
         </div>
 
-        <div className="border-b border-border/60 bg-muted/20 px-3 py-1.5">
-          <div className="flex items-center gap-1.5 rounded-md bg-muted/70 px-2.5 py-1">
-            <IconLock className="h-3 w-3 shrink-0 text-muted-foreground/50" />
-            <span className="truncate text-xs text-foreground/70">{url}</span>
+        <div className="px-3 py-1.5 border-b border-border/60 bg-muted/20">
+          <div className="px-2.5 py-1 rounded-md bg-muted/70 flex gap-1.5 items-center">
+            <IconLock className="text-muted-foreground/50 shrink-0 h-3 w-3" />
+            <span className="text-xs text-foreground/70 truncate">{url}</span>
           </div>
         </div>
 

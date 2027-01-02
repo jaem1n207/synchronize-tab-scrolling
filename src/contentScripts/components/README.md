@@ -57,7 +57,7 @@ You can customize the position by passing a `className`:
 <SyncControlPanel
   urlSyncEnabled={urlSyncEnabled}
   onToggle={handleToggle}
-  className="top-8 right-8" // Custom positioning
+  className="right-8 top-8" // Custom positioning
 />
 ```
 

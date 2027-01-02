@@ -24,9 +24,9 @@ interface SelectedTabsChipsProps {
 
 export function SelectedTabsChips({ tabs, isSyncActive, onRemoveTab }: SelectedTabsChipsProps) {
   return (
-    <div className="h-[64px] overflow-y-auto border rounded-lg p-2 bg-muted/30">
+    <div className="p-2 border rounded-lg bg-muted/30 h-[64px] overflow-y-auto">
       {tabs.length === 0 ? (
-        <div className="flex items-center justify-center h-full">
+        <div className="flex h-full items-center justify-center">
           <p className="text-xs text-muted-foreground">{t('selectTwoOrMoreTabs')}</p>
         </div>
       ) : (
@@ -48,23 +48,23 @@ export function SelectedTabsChips({ tabs, isSyncActive, onRemoveTab }: SelectedT
                   )}
                 >
                   <Badge
-                    className="flex items-center gap-1.5 pr-1 py-1 max-w-[200px]"
+                    className="py-1 pr-1 flex gap-1.5 max-w-[200px] items-center"
                     variant="secondary"
                   >
-                    <Avatar className="w-4 h-4 shrink-0">
+                    <Avatar className="shrink-0 h-4 w-4">
                       <AvatarImage alt="" src={tab.favIconUrl} />
-                      <AvatarFallback className="bg-muted text-[8px] text-muted-foreground">
+                      <AvatarFallback className="text-[8px] text-muted-foreground bg-muted">
                         ?
                       </AvatarFallback>
                     </Avatar>
-                    <span className="text-xs truncate flex-1">{tab.title}</span>
+                    <span className="text-xs flex-1 truncate">{tab.title}</span>
                     <Button
                       aria-label={
                         isSyncActive
                           ? t('cannotRemoveTabDuringSync', [titleWithObjectJosa])
                           : t('removeTab', [tab.title])
                       }
-                      className="h-4 w-4 p-0 hover:bg-muted rounded-sm shrink-0"
+                      className="p-0 rounded-sm shrink-0 h-4 w-4 hover:bg-muted"
                       disabled={isSyncActive}
                       size="icon"
                       variant="ghost"

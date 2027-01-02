@@ -6,21 +6,21 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '~/shared/lib/utils';
 
 const buttonVariants = cva(
-  'cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  'text-sm font-medium rounded-md inline-flex gap-2 cursor-pointer whitespace-nowrap ring-offset-background transition-colors items-center justify-center focus-visible:outline-none disabled:opacity-50 [&_svg]:shrink-0 [&_svg]:size-4 [&_svg]:pointer-events-none disabled:pointer-events-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
   {
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground hover:bg-primary/90',
-        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-        outline: 'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
-        secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        default: 'text-primary-foreground bg-primary hover:bg-primary/90',
+        destructive: 'text-destructive-foreground bg-destructive hover:bg-destructive/90',
+        outline: 'border border-input bg-background hover:text-accent-foreground hover:bg-accent',
+        secondary: 'text-secondary-foreground bg-secondary hover:bg-secondary/80',
+        ghost: 'hover:text-accent-foreground hover:bg-accent',
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-10 px-4 py-2',
-        sm: 'h-9 rounded-md px-3',
-        lg: 'h-11 rounded-md px-8',
+        default: 'px-4 py-2 h-10',
+        sm: 'px-3 rounded-md h-9',
+        lg: 'px-8 rounded-md h-11',
         icon: 'h-10 w-10',
       },
     },

@@ -61,8 +61,8 @@ function CustomPopoverContent({
         <motion.div
           animate={{ opacity: 1, scale: 1 }}
           className={cn(
-            'z-[2147483647] w-96 rounded-lg border bg-background/95 backdrop-blur-xl border-border/60 shadow-2xl p-0',
-            'pointer-events-auto outline-none',
+            'p-0 border border-border/60 rounded-lg bg-background/95 w-96 shadow-2xl z-[2147483647] backdrop-blur-xl',
+            'outline-none pointer-events-auto',
             className,
           )}
           exit={reducedMotion ? undefined : { opacity: 0, scale: 0.9 }}
@@ -145,19 +145,19 @@ export const SyncControlPanel = ({
             ref={toolbarRef}
             aria-label={t('openSyncControlPanel')}
             className={cn(
-              'fixed pointer-events-auto z-[2147483647]',
-              'rounded-full shadow-lg backdrop-blur-md p-0',
+              'pointer-events-auto fixed z-[2147483647]',
+              'p-0 rounded-full shadow-lg backdrop-blur-md',
               systemTheme === 'dark'
-                ? 'bg-white/90 hover:bg-white text-black'
-                : 'bg-black/80 hover:bg-black/90 text-white',
+                ? 'text-black bg-white/90 hover:bg-white'
+                : 'text-white bg-black/80 hover:bg-black/90',
               systemTheme === 'dark' ? 'border border-black/20' : 'border border-white/20',
               isDragging && 'cursor-grabbing',
               !isDragging &&
                 !isOpen &&
                 !prefersReducedMotion() &&
-                'hover:scale-110 hover:shadow-xl',
+                'hover:shadow-xl hover:scale-110',
               isOpen && 'cursor-default',
-              'group relative flex items-center justify-center',
+              'group flex items-center justify-center relative',
             )}
             style={{
               position: 'fixed',
@@ -185,10 +185,10 @@ export const SyncControlPanel = ({
             <IconMenu className="h-4 w-4" />
 
             {/* Status indicator */}
-            <div className="absolute -bottom-0.5 -right-0.5 pointer-events-none">
+            <div className="pointer-events-none absolute -bottom-0.5 -right-0.5">
               <div
                 className={cn(
-                  'h-3 w-3 rounded-full',
+                  'rounded-full h-3 w-3',
                   'border-2',
                   systemTheme === 'dark' ? 'border-white' : 'border-black',
                   'transition-colors duration-200',
@@ -208,17 +208,17 @@ export const SyncControlPanel = ({
 
             {/* Keyboard shortcut tooltip */}
             {!isDragging && !isOpen && (
-              <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
+              <div className="opacity-0 pointer-events-none whitespace-nowrap transition-opacity duration-200 left-1/2 absolute group-hover:opacity-100 -translate-x-1/2 -bottom-8">
                 <div
                   className={cn(
-                    'px-2 py-1 rounded text-xs backdrop-blur-sm flex items-center gap-1',
-                    systemTheme === 'dark' ? 'bg-white/90 text-black' : 'bg-black/90 text-white',
+                    'text-xs px-2 py-1 rounded flex gap-1 items-center backdrop-blur-sm',
+                    systemTheme === 'dark' ? 'text-black bg-white/90' : 'text-white bg-black/90',
                   )}
                 >
                   <Kbd
                     className={cn(
                       'text-xs px-1',
-                      systemTheme === 'dark' ? 'bg-black/20 text-black' : 'bg-white/20 text-white',
+                      systemTheme === 'dark' ? 'text-black bg-black/20' : 'text-white bg-white/20',
                     )}
                   >
                     {controlKey}
@@ -234,13 +234,13 @@ export const SyncControlPanel = ({
             <CustomPopoverContent container={containerRef.current} side={popoverSide}>
               <div className="p-4 space-y-4">
                 {/* Header */}
-                <div className="text-sm font-medium border-b border-border/70 pb-2">
+                <div className="text-sm font-medium pb-2 border-b border-border/70">
                   {t('scrollSyncToolbar')}
                 </div>
 
                 {/* Connection lost warning */}
                 {!isConnectionHealthy && onReconnect && (
-                  <div className="flex items-center justify-between gap-3 py-2 px-3 bg-amber-500/10 rounded-md border border-amber-500/30">
+                  <div className="px-3 py-2 border border-amber-500/30 rounded-md bg-amber-500/10 flex gap-3 items-center justify-between">
                     <span className="text-sm text-amber-600 dark:text-amber-400">
                       {t('connectionLost')}
                     </span>
@@ -262,9 +262,9 @@ export const SyncControlPanel = ({
                 />
 
                 {/* Auto-sync same URL toggle */}
-                <div className="flex items-center justify-between gap-3 py-2">
-                  <div className="flex items-center gap-2">
-                    <IconSettings2 className="h-4 w-4 text-muted-foreground" />
+                <div className="py-2 flex gap-3 items-center justify-between">
+                  <div className="flex gap-2 items-center">
+                    <IconSettings2 className="text-muted-foreground h-4 w-4" />
                     <span className="text-sm">{t('autoSyncSameUrl')}</span>
                     {isAutoSyncActive && autoSyncGroupCount > 0 && (
                       <Badge className="text-xs px-1.5 py-0" variant="secondary">
@@ -277,7 +277,7 @@ export const SyncControlPanel = ({
 
                 {syncStatusError && (
                   <div
-                    className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-600 dark:text-amber-400"
+                    className="text-sm text-amber-600 px-3 py-2 border border-amber-500/30 rounded-md bg-amber-500/10 dark:text-amber-400"
                     role="alert"
                   >
                     {t(syncStatusError)}
@@ -288,7 +288,7 @@ export const SyncControlPanel = ({
                 {syncedTabs.length > 0 && (
                   <div
                     aria-label={t('syncedTabs')}
-                    className="space-y-2 border-t border-border/70 pt-3"
+                    className="pt-3 border-t border-border/70 space-y-2"
                     role="list"
                   >
                     <div aria-hidden="true" className="text-xs text-muted-foreground">
@@ -297,7 +297,7 @@ export const SyncControlPanel = ({
                     {syncedTabs.map((tab, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-between gap-3 text-sm"
+                        className="text-sm flex gap-3 items-center justify-between"
                         role="listitem"
                       >
                         <span className={cn('min-w-0 truncate', tab.isCurrent && 'font-medium')}>
@@ -306,7 +306,7 @@ export const SyncControlPanel = ({
                         </span>
                         <span
                           className={cn(
-                            'shrink-0 text-xs font-mono',
+                            'text-xs font-mono shrink-0',
                             tab.manualOffsetPixels > 0 && 'text-green-500',
                             tab.manualOffsetPixels < 0 && 'text-red-500',
                             tab.manualOffsetPixels === 0 && 'text-muted-foreground',
@@ -323,12 +323,12 @@ export const SyncControlPanel = ({
                 )}
 
                 {/* Keyboard Shortcuts Footer */}
-                <div className="flex items-center justify-center gap-1 text-xs text-muted-foreground border-t border-border/70 pt-2">
-                  <div className="flex items-center gap-1.5">
+                <div className="text-xs text-muted-foreground pt-2 border-t border-border/70 flex gap-1 items-center justify-center">
+                  <div className="flex gap-1.5 items-center">
                     <span>{t('toggleShortcut')}</span>
                     <Kbd className="text-xs">{controlKey}</Kbd>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex gap-1.5 items-center">
                     <span>{t('closeShortcut')}</span>
                     <Kbd className="text-xs">Esc</Kbd>
                   </div>

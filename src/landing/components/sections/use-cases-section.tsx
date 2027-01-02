@@ -22,11 +22,11 @@ export function UseCasesSection() {
 
   return (
     <SectionContainer id="use-cases">
-      <h2 className="mb-12 text-center text-2xl font-bold text-foreground md:text-3xl">
+      <h2 className="text-2xl text-foreground font-bold mb-12 text-center md:text-3xl">
         {t.useCases.title}
       </h2>
 
-      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="mx-auto gap-6 grid grid-cols-1 max-w-3xl sm:grid-cols-2">
         {t.useCases.items.map((useCase, i) => {
           const Icon = USE_CASE_ICONS[i];
           return (
@@ -40,11 +40,11 @@ export function UseCasesSection() {
                 ease: EASING_FUNCTIONS.easeOut,
                 delay: i * 0.1,
               }}
-              className="rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 hover:shadow-md"
+              className="p-6 border border-border rounded-xl bg-card transition-all hover:border-primary/30 hover:shadow-md"
             >
-              <Icon className="mb-3 size-8 text-primary" />
-              <h3 className="mb-1 text-lg font-semibold text-card-foreground">{useCase.role}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{useCase.description}</p>
+              <Icon className="text-primary mb-3 size-8" />
+              <h3 className="text-lg text-card-foreground font-semibold mb-1">{useCase.role}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{useCase.description}</p>
             </motion.div>
           );
         })}

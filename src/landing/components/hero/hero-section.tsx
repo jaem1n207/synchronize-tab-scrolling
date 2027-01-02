@@ -87,8 +87,8 @@ export function HeroSection() {
       : t.hero.scrollHintSynced;
 
   return (
-    <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden pt-24 pb-12 md:pb-16">
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4">
+    <section className="pb-12 pt-24 flex flex-col items-center justify-center relative overflow-hidden min-h-svh md:pb-16">
+      <div className="mx-auto px-4 max-w-6xl w-full relative z-10">
         <HeadlineBlock
           headline={t.hero.headline}
           subheadline={t.hero.subheadline}
@@ -132,7 +132,7 @@ function HeadlineBlock({ headline, subheadline, trustSignal }: HeadlineBlockProp
     <div className="mb-8 text-center md:mb-12">
       <motion.h1
         animate={{ opacity: 1, y: 0 }}
-        className="text-4xl font-bold tracking-tight text-foreground md:text-5xl lg:text-6xl"
+        className="text-4xl text-foreground tracking-tight font-bold lg:text-6xl md:text-5xl"
         initial={{ opacity: 0, y: 20 }}
         transition={{
           type: 'spring',
@@ -146,7 +146,7 @@ function HeadlineBlock({ headline, subheadline, trustSignal }: HeadlineBlockProp
 
       <motion.p
         animate={{ opacity: 1, y: 0 }}
-        className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground md:mt-5 md:text-xl"
+        className="text-lg text-muted-foreground leading-relaxed mx-auto mt-4 max-w-2xl md:text-xl md:mt-5"
         initial={{ opacity: 0, y: 12 }}
         transition={{ ...ENTRANCE_TRANSITION, delay: STAGGER_MS.subheadline }}
       >
@@ -155,7 +155,7 @@ function HeadlineBlock({ headline, subheadline, trustSignal }: HeadlineBlockProp
 
       <motion.p
         animate={{ opacity: 1 }}
-        className="mt-3 text-sm text-muted-foreground"
+        className="text-sm text-muted-foreground mt-3"
         initial={{ opacity: 0 }}
         transition={{ ...ENTRANCE_TRANSITION, delay: STAGGER_MS.trustSignal }}
       >
@@ -179,7 +179,7 @@ function DemoBlock({ isSynced, leftRef, rightRef }: DemoBlockProps) {
       initial={{ opacity: 0, scale: 0.97, y: 16 }}
       transition={{ ...ENTRANCE_TRANSITION, delay: STAGGER_MS.demo }}
     >
-      <div className="flex flex-col items-center gap-4 md:flex-row md:gap-0">
+      <div className="flex flex-col gap-4 items-center md:flex-row md:gap-0">
         <BrowserMockup
           className="w-full md:flex-1"
           isActive={isSynced}
@@ -234,7 +234,7 @@ function ControlsBlock({
   return (
     <motion.div
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col items-center gap-3 text-center"
+      className="text-center flex flex-col gap-3 items-center"
       initial={{ opacity: 0, y: 10 }}
       transition={{ ...ENTRANCE_TRANSITION, delay: STAGGER_MS.controls }}
     >
@@ -263,7 +263,7 @@ function ScrollHint({ text, isSynced }: ScrollHintProps) {
         <motion.span
           key={isSynced ? 'synced' : 'not-synced'}
           animate={{ opacity: 1, y: 0 }}
-          className={cn('inline-flex items-center gap-1 text-xs text-muted-foreground')}
+          className={cn('text-xs text-muted-foreground inline-flex gap-1 items-center')}
           exit={{ opacity: 0, y: -4 }}
           initial={{ opacity: 0, y: 4 }}
           transition={{
@@ -302,11 +302,11 @@ function ModifierHint({ modifierSymbol, visible }: ModifierHintProps) {
     <span
       aria-hidden={!visible}
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-md border border-border/50 bg-muted/30 px-2.5 py-1 text-xs text-muted-foreground transition-opacity duration-150',
+        'text-xs text-muted-foreground px-2.5 py-1 border border-border/50 rounded-md bg-muted/30 inline-flex gap-1.5 transition-opacity duration-150 items-center',
         visible ? 'opacity-100' : 'opacity-0',
       )}
     >
-      <kbd className="rounded border border-border bg-background px-1 py-0.5 font-mono text-[10px]">
+      <kbd className="text-[10px] font-mono px-1 py-0.5 border border-border rounded bg-background">
         {modifierSymbol}
       </kbd>
       <span>+ scroll</span>
@@ -325,7 +325,7 @@ function OffsetIndicator({ label, value, visible }: OffsetIndicatorProps) {
     <span
       aria-hidden={!visible}
       className={cn(
-        'inline-flex items-center gap-2 rounded-md border border-primary/25 bg-primary/5 px-2.5 py-1 text-xs font-medium text-primary transition-opacity duration-150',
+        'text-xs text-primary font-medium px-2.5 py-1 border border-primary/25 rounded-md bg-primary/5 inline-flex gap-2 transition-opacity duration-150 items-center',
         visible ? 'opacity-100' : 'opacity-0',
       )}
     >

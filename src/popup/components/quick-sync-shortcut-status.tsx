@@ -26,10 +26,10 @@ function ShortcutFallback({ result }: { result: ShortcutSettingsResult }) {
   return (
     <p
       aria-atomic="true"
-      className="rounded-md border border-destructive/30 bg-destructive/5 px-2.5 py-2 text-xs text-foreground"
+      className="text-xs text-foreground px-2.5 py-2 border border-destructive/30 rounded-md bg-destructive/5"
       role="alert"
     >
-      <span aria-hidden="true" className="mr-1.5 font-semibold text-destructive">
+      <span aria-hidden="true" className="text-destructive font-semibold mr-1.5">
         !
       </span>
       {message}
@@ -67,10 +67,10 @@ export function QuickSyncShortcutStatus({
   return (
     <section
       aria-labelledby="quick-sync-shortcut-heading"
-      className="space-y-2.5 rounded-lg border bg-muted/30 p-3"
+      className="p-3 border rounded-lg bg-muted/30 space-y-2.5"
     >
       <h2
-        className="text-xs font-semibold tracking-wide text-muted-foreground"
+        className="text-xs text-muted-foreground tracking-wide font-semibold"
         id="quick-sync-shortcut-heading"
       >
         {t('quickSyncShortcutHeading')}
@@ -79,10 +79,10 @@ export function QuickSyncShortcutStatus({
       <p
         aria-atomic="true"
         aria-live="polite"
-        className="flex items-start gap-1.5 text-sm text-foreground"
+        className="text-sm text-foreground flex gap-1.5 items-start"
         role="status"
       >
-        <span aria-hidden="true" className="font-semibold text-amber-700 dark:text-amber-400">
+        <span aria-hidden="true" className="text-amber-700 font-semibold dark:text-amber-400">
           !
         </span>
         <span>{assignmentMessage}</span>
@@ -93,7 +93,7 @@ export function QuickSyncShortcutStatus({
       <Button
         ref={remapButtonRef}
         aria-busy={opening}
-        className="h-8 px-2.5 text-xs"
+        className="text-xs px-2.5 h-8"
         disabled={opening}
         size="sm"
         type="button"

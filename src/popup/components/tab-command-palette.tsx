@@ -148,12 +148,12 @@ export function TabCommandPalette({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex min-h-0 flex-1 flex-col gap-2">
+      <div className="flex flex-1 flex-col gap-2 min-h-0">
         {!isSyncActive && (
           <div
             aria-live="polite"
             aria-relevant="text"
-            className="flex items-center justify-between px-1"
+            className="px-1 flex items-center justify-between"
           >
             <h2 className="text-sm font-medium" id="tab-selection-heading">
               {t('tabSelectionHeading')}
@@ -174,7 +174,7 @@ export function TabCommandPalette({
 
         <Command
           aria-labelledby="tab-selection-heading"
-          className="min-h-0 flex-1 rounded-lg border shadow-sm"
+          className="border rounded-lg flex-1 min-h-0 shadow-sm"
           shouldFilter={false}
         >
           <CommandInput
@@ -184,8 +184,8 @@ export function TabCommandPalette({
             value={searchQuery}
             onValueChange={setSearchQuery}
           />
-          <CommandList asChild className="max-h-none min-h-0 flex-1">
-            <ScrollArea className="min-h-0 flex-1">
+          <CommandList asChild className="flex-1 max-h-none min-h-0">
+            <ScrollArea className="flex-1 min-h-0">
               <CommandEmpty>
                 {sameDomainFilter &&
                 !searchQuery &&
@@ -216,7 +216,7 @@ export function TabCommandPalette({
                   </div>
                 ) : (
                   // Case 3 & 4: No matching tabs anywhere
-                  <div className="py-6 text-center text-sm text-muted-foreground">
+                  <div className="text-sm text-muted-foreground py-6 text-center">
                     <p>{t('noTabsMatchingSearch', [searchQuery])}</p>
                   </div>
                 )}
@@ -246,7 +246,7 @@ export function TabCommandPalette({
                           }
                           aria-selected={isSelected}
                           className={cn(
-                            'flex items-center gap-3 py-3 px-3',
+                            'px-3 py-3 flex gap-3 items-center',
                             isSyncActive ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
                             isSelected && 'bg-accent',
                           )}
@@ -269,18 +269,18 @@ export function TabCommandPalette({
                             <img
                               alt=""
                               aria-hidden="true"
-                              className="w-4 h-4 shrink-0"
+                              className="shrink-0 h-4 w-4"
                               src={tab.favIconUrl}
                             />
                           )}
 
-                          <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                            <div className="flex items-center gap-2">
+                          <div className="flex flex-1 flex-col gap-0.5 min-w-0">
+                            <div className="flex gap-2 items-center">
                               <span className="text-sm font-medium truncate">{tab.title}</span>
                               {isCurrentTab && (
                                 <Badge
                                   aria-label={t('currentTabLabel')}
-                                  className="shrink-0 text-xs"
+                                  className="text-xs shrink-0"
                                   variant="outline"
                                 >
                                   {t('currentTab')}
@@ -303,7 +303,7 @@ export function TabCommandPalette({
                           {isSelected && (
                             <IconCheck
                               aria-hidden="true"
-                              className="w-4 h-4 shrink-0 text-primary"
+                              className="text-primary shrink-0 h-4 w-4"
                             />
                           )}
                         </CommandItem>
@@ -332,7 +332,7 @@ export function TabCommandPalette({
                               disabled
                               aria-disabled="true"
                               aria-label={`${tab.title} - ${tab.ineligibleReason}`}
-                              className="flex items-center gap-3 py-3 px-3 opacity-50 cursor-not-allowed"
+                              className="px-3 py-3 opacity-50 flex gap-3 cursor-not-allowed items-center"
                               role="option"
                               value={`${tab.title}-${tab.url}-${tab.id}`}
                             >
@@ -347,18 +347,18 @@ export function TabCommandPalette({
                                 <img
                                   alt=""
                                   aria-hidden="true"
-                                  className="w-4 h-4 shrink-0"
+                                  className="shrink-0 h-4 w-4"
                                   src={tab.favIconUrl}
                                 />
                               )}
 
-                              <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-                                <div className="flex items-center gap-2">
+                              <div className="flex flex-1 flex-col gap-0.5 min-w-0">
+                                <div className="flex gap-2 items-center">
                                   <span className="text-sm font-medium truncate">{tab.title}</span>
                                   {isCurrentTab && (
                                     <Badge
                                       aria-label={t('currentTabLabel')}
-                                      className="shrink-0 text-xs"
+                                      className="text-xs shrink-0"
                                       variant="outline"
                                     >
                                       {t('currentTab')}
@@ -381,7 +381,7 @@ export function TabCommandPalette({
                               {unavailableAction && (
                                 <Button
                                   aria-label={unavailableAction.label}
-                                  className="shrink-0 h-7 px-2 text-xs"
+                                  className="text-xs px-2 shrink-0 h-7"
                                   size="sm"
                                   variant="outline"
                                   onClick={(event) => {
@@ -396,15 +396,15 @@ export function TabCommandPalette({
 
                               <IconAlertCircle
                                 aria-hidden="true"
-                                className="w-4 h-4 shrink-0 text-destructive"
+                                className="text-destructive shrink-0 h-4 w-4"
                               />
                             </CommandItem>
                           </TooltipTrigger>
                           <TooltipContent className="max-w-[280px]" side="right">
-                            <div className="flex items-start gap-2">
-                              <IconAlertCircle className="w-4 h-4 shrink-0 text-destructive mt-0.5" />
+                            <div className="flex gap-2 items-start">
+                              <IconAlertCircle className="text-destructive mt-0.5 shrink-0 h-4 w-4" />
                               <div>
-                                <p className="font-medium text-xs mb-1">{t('cannotSync')}</p>
+                                <p className="text-xs font-medium mb-1">{t('cannotSync')}</p>
                                 <p className="text-xs text-muted-foreground">
                                   {tab.ineligibleReason}
                                 </p>
@@ -418,8 +418,8 @@ export function TabCommandPalette({
               )}
 
               {sameDomainFilter && totalTabCount !== undefined && tabs.length < totalTabCount && (
-                <div className="flex items-center justify-center gap-2 py-2 px-3 text-xs text-muted-foreground border-t">
-                  <IconFilter className="w-3 h-3" />
+                <div className="text-xs text-muted-foreground px-3 py-2 border-t flex gap-2 items-center justify-center">
+                  <IconFilter className="h-3 w-3" />
                   <span>{t('hiddenByFilter', [String(totalTabCount - tabs.length)])}</span>
                 </div>
               )}

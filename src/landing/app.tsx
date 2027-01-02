@@ -10,7 +10,7 @@ import { CtaSection } from '~/landing/components/sections/cta-section';
 
 export function App() {
   return (
-    <div className="min-h-svh bg-background text-foreground">
+    <div className="text-foreground bg-background min-h-svh">
       <Header />
       <main>
         <HeroSection />

@@ -155,8 +155,8 @@ export function UrlSyncSettings({
   const renderCrossSiteWarning = (className?: string) => (
     <p
       className={cn(
-        'rounded-md border border-amber-200 bg-amber-50 px-2 py-1.5',
-        'text-xs leading-snug text-amber-900',
+        'px-2 py-1.5 border border-amber-200 rounded-md bg-amber-50',
+        'text-xs text-amber-900 leading-snug',
         className,
       )}
       id={crossSiteWarningId}
@@ -193,15 +193,15 @@ export function UrlSyncSettings({
         />
         <label
           className={cn(
-            'flex min-w-0 cursor-pointer text-left transition-colors',
-            'border border-transparent whitespace-normal leading-snug',
+            'text-left flex min-w-0 cursor-pointer transition-colors',
+            'leading-snug border border-transparent whitespace-normal',
             'peer-focus-visible:outline-none peer-focus-visible:ring-2',
             'peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2',
-            'peer-disabled:cursor-not-allowed peer-disabled:opacity-50',
-            layout === 'card' && 'flex-col gap-0.5 rounded-md px-3 py-2',
-            layout === 'inline' && 'items-start gap-2 rounded-md px-2.5 py-2',
-            selected && 'border-primary bg-primary/10 text-primary',
-            !selected && enabled && 'hover:bg-accent hover:text-accent-foreground',
+            'peer-disabled:opacity-50 peer-disabled:cursor-not-allowed',
+            layout === 'card' && 'px-3 py-2 rounded-md flex-col gap-0.5',
+            layout === 'inline' && 'px-2.5 py-2 rounded-md gap-2 items-start',
+            selected && 'text-primary border-primary bg-primary/10',
+            !selected && enabled && 'hover:text-accent-foreground hover:bg-accent',
           )}
           htmlFor={optionId}
         >
@@ -209,18 +209,18 @@ export function UrlSyncSettings({
             <span
               aria-hidden="true"
               className={cn(
-                'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
-                selected ? 'border-primary bg-primary text-primary-foreground' : 'border-input',
+                'mt-0.5 border rounded-full flex shrink-0 h-4 w-4 items-center justify-center',
+                selected ? 'text-primary-foreground border-primary bg-primary' : 'border-input',
               )}
             >
               {selected && <IconCheck className="h-3 w-3" />}
             </span>
           )}
           <span className="min-w-0">
-            <span className="block text-sm font-medium">{t(option.labelKey)}</span>
-            <span className="block text-xs text-muted-foreground">{t(option.descriptionKey)}</span>
+            <span className="text-sm font-medium block">{t(option.labelKey)}</span>
+            <span className="text-xs text-muted-foreground block">{t(option.descriptionKey)}</span>
             {layout === 'inline' && (
-              <span className="mt-1 block text-xs leading-snug text-muted-foreground">
+              <span className="text-xs text-muted-foreground leading-snug mt-1 block">
                 {t(option.exampleKey)}
               </span>
             )}
@@ -235,10 +235,10 @@ export function UrlSyncSettings({
     return (
       <section
         aria-labelledby={headingId}
-        className="rounded-lg border bg-muted/20 p-2 text-sm"
+        className="text-sm p-2 border rounded-lg bg-muted/20"
         data-variant="inline-collapsible"
       >
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex gap-2 min-w-0 items-center">
           <button
             aria-controls={inlineEditorId}
             aria-describedby={
@@ -251,8 +251,8 @@ export function UrlSyncSettings({
               inlineEditorExpanded ? 'urlSyncCollapseSettings' : 'urlSyncExpandSettings',
             )}
             className={cn(
-              'flex min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1 text-left',
-              'transition-colors hover:bg-accent hover:text-accent-foreground',
+              'px-1.5 py-1 text-left rounded-md flex flex-1 gap-2 min-w-0 items-center',
+              'transition-colors hover:text-accent-foreground hover:bg-accent',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               'focus-visible:ring-offset-2',
             )}
@@ -261,12 +261,12 @@ export function UrlSyncSettings({
               setInlineEditorExpanded((value) => !value);
             }}
           >
-            <span className="min-w-0 flex-1">
-              <span className="block text-sm font-medium" id={headingId}>
+            <span className="flex-1 min-w-0">
+              <span className="text-sm font-medium block" id={headingId}>
                 {t('urlSyncNavigation')}
               </span>
               <span
-                className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground"
+                className="text-xs text-muted-foreground flex gap-1 min-w-0 items-center"
                 id={summaryId}
               >
                 <span>{t(enabled ? 'urlSyncStateOn' : 'urlSyncStateOff')}</span>
@@ -277,7 +277,7 @@ export function UrlSyncSettings({
             <IconChevronDown
               aria-hidden="true"
               className={cn(
-                'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
+                'text-muted-foreground shrink-0 h-4 w-4 transition-transform',
                 inlineEditorExpanded && 'rotate-180',
               )}
             />
@@ -291,7 +291,7 @@ export function UrlSyncSettings({
         </div>
 
         {inlineEditorExpanded && (
-          <fieldset className="mt-2 grid grid-cols-1 gap-1" id={inlineEditorId}>
+          <fieldset className="mt-2 gap-1 grid grid-cols-1" id={inlineEditorId}>
             <legend className="sr-only">{t('urlSyncNavigation')}</legend>
             {URL_SYNC_MODE_OPTIONS.map((option) => renderModeOption(option, 'inline'))}
           </fieldset>
@@ -302,7 +302,7 @@ export function UrlSyncSettings({
         {notice && (
           <p
             aria-live="polite"
-            className={cn('rounded-md border px-2 py-1.5 text-xs', getNoticeClassName(notice))}
+            className={cn('text-xs px-2 py-1.5 border rounded-md', getNoticeClassName(notice))}
             role="status"
           >
             {t(notice.key)}
@@ -317,16 +317,16 @@ export function UrlSyncSettings({
       aria-labelledby={headingId}
       className={cn(
         'space-y-2',
-        resolvedVariant === 'panel-compact' ? 'text-sm' : 'rounded-lg border bg-card/60 p-3',
+        resolvedVariant === 'panel-compact' ? 'text-sm' : 'p-3 border rounded-lg bg-card/60',
       )}
       data-variant={resolvedVariant}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex gap-3 items-start justify-between">
         <div className="min-w-0">
           <h2 className="text-sm font-medium" id={headingId}>
             {t('urlSyncNavigation')}
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground" id={descriptionId}>
+          <p className="text-xs text-muted-foreground mt-0.5" id={descriptionId}>
             {t('urlSyncModeDescription')}
           </p>
         </div>
@@ -338,7 +338,7 @@ export function UrlSyncSettings({
         />
       </div>
 
-      <fieldset className="grid grid-cols-1 gap-1.5">
+      <fieldset className="gap-1.5 grid grid-cols-1">
         <legend className="sr-only">{t('urlSyncNavigation')}</legend>
         {URL_SYNC_MODE_OPTIONS.map((option) => renderModeOption(option, 'card'))}
       </fieldset>
@@ -346,7 +346,7 @@ export function UrlSyncSettings({
       {notice && (
         <p
           aria-live="polite"
-          className={cn('rounded-md border px-2 py-1.5 text-xs', getNoticeClassName(notice))}
+          className={cn('text-xs px-2 py-1.5 border rounded-md', getNoticeClassName(notice))}
           role="status"
         >
           {t(notice.key)}

@@ -209,21 +209,21 @@ export function ExcludedDomainsDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md rounded-lg">
+      <DialogContent className="rounded-lg max-w-md">
         <DialogHeader>
           <DialogTitle>{t('manageExcludedDomains')}</DialogTitle>
           <DialogDescription>{t('excludedDomainsDescription')}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 min-w-0">
+        <div className="min-w-0 space-y-4">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex gap-2 items-center">
               <input
                 ref={inputRef}
                 aria-activedescendant={selectedItemId}
                 aria-controls={excludedDomains.length > 0 ? 'excluded-domains-list' : undefined}
                 aria-expanded={excludedDomains.length > 0}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                className="text-sm px-3 border border-input rounded-md bg-transparent flex h-9 w-full shadow-sm transition-colors placeholder:text-muted-foreground focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed focus:ring-2 focus:ring-ring"
                 placeholder={t('addDomainPlaceholder')}
                 role="combobox"
                 type="text"
@@ -239,7 +239,7 @@ export function ExcludedDomainsDialog({
                 variant="outline"
                 onClick={handleAdd}
               >
-                <IconPlus aria-hidden="true" className="w-4 h-4" />
+                <IconPlus aria-hidden="true" className="h-4 w-4" />
                 <span>{t('addDomain')}</span>
               </Button>
             </div>
@@ -262,7 +262,7 @@ export function ExcludedDomainsDialog({
                 <motion.div
                   key="preview"
                   animate={{ opacity: 1, y: 0 }}
-                  className="flex items-center gap-1.5 text-xs"
+                  className="text-xs flex gap-1.5 items-center"
                   exit={{ opacity: 0, y: -4 }}
                   initial={{ opacity: 0, y: -4 }}
                   transition={getMotionTransition(
@@ -272,7 +272,7 @@ export function ExcludedDomainsDialog({
                 >
                   <IconArrowRight
                     aria-hidden="true"
-                    className="w-3 h-3 text-muted-foreground shrink-0"
+                    className="text-muted-foreground shrink-0 h-3 w-3"
                   />
                   <span
                     className={
@@ -290,16 +290,16 @@ export function ExcludedDomainsDialog({
           </div>
 
           {excludedDomains.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-8 text-center">
-              <IconGlobe aria-hidden="true" className="w-8 h-8 text-muted-foreground/50 mb-3" />
-              <p className="text-sm font-medium text-muted-foreground">{t('noExcludedDomains')}</p>
+            <div className="py-8 text-center flex flex-col items-center justify-center">
+              <IconGlobe aria-hidden="true" className="text-muted-foreground/50 mb-3 h-8 w-8" />
+              <p className="text-sm text-muted-foreground font-medium">{t('noExcludedDomains')}</p>
               <p className="text-xs text-muted-foreground/70 mt-1">
                 {t('noExcludedDomainsDescription')}
               </p>
             </div>
           ) : (
             <div
-              className="max-h-[240px] overflow-y-auto overscroll-contain"
+              className="overscroll-contain max-h-[240px] overflow-y-auto"
               data-testid="scroll-container"
             >
               <div
@@ -320,7 +320,7 @@ export function ExcludedDomainsDialog({
                         animate={{ opacity: 1, height: 'auto' }}
                         aria-selected={isSelected}
                         className={cn(
-                          'flex items-center justify-between gap-2 rounded-md border px-3 py-2 transition-colors',
+                          'px-3 py-2 border rounded-md flex gap-2 transition-colors items-center justify-between',
                           isPendingRemove
                             ? 'border-destructive bg-destructive/10'
                             : isSelected
@@ -348,11 +348,11 @@ export function ExcludedDomainsDialog({
                           }
                         }}
                       >
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex gap-2 min-w-0 items-center">
                           <IconGlobe
                             aria-hidden="true"
                             className={cn(
-                              'w-3.5 h-3.5 shrink-0',
+                              'shrink-0 h-3.5 w-3.5',
                               isPendingRemove ? 'text-destructive' : 'text-muted-foreground',
                             )}
                           />
@@ -382,7 +382,7 @@ export function ExcludedDomainsDialog({
                             onRemoveDomain(domain);
                           }}
                         >
-                          <IconX aria-hidden="true" className="w-3.5 h-3.5" />
+                          <IconX aria-hidden="true" className="h-3.5 w-3.5" />
                         </Button>
                       </motion.div>
                     );
