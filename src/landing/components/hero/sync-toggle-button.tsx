@@ -16,12 +16,12 @@ export function SyncToggleButton({ isSynced, onToggle }: SyncToggleButtonProps) 
   const t = useTranslation();
 
   return (
-    <div className="relative inline-flex">
+    <div className="inline-flex relative">
       {!isSynced && (
         <motion.span
           animate={{ scale: [1, 1.15, 1], opacity: [0.6, 0, 0.6] }}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-full bg-primary/30"
+          className="rounded-full bg-primary/30 pointer-events-none inset-0 absolute"
           transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
         />
       )}
@@ -29,11 +29,11 @@ export function SyncToggleButton({ isSynced, onToggle }: SyncToggleButtonProps) 
       <motion.button
         aria-pressed={isSynced}
         className={cn(
-          'relative inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold cursor-pointer',
+          'text-sm font-semibold px-6 py-2.5 rounded-full inline-flex gap-2 cursor-pointer items-center relative',
           'transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
           isSynced
-            ? 'bg-green-700 text-white hover:bg-green-800 dark:bg-green-700 dark:hover:bg-green-600'
-            : 'bg-primary text-primary-foreground hover:bg-primary/90',
+            ? 'text-white bg-green-700 dark:bg-green-700 hover:bg-green-800 dark:hover:bg-green-600'
+            : 'text-primary-foreground bg-primary hover:bg-primary/90',
         )}
         data-umami-event="hero-sync-toggle"
         data-umami-event-action={isSynced ? 'disable' : 'enable'}
@@ -47,7 +47,7 @@ export function SyncToggleButton({ isSynced, onToggle }: SyncToggleButtonProps) 
             <motion.span
               key="syncing"
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2"
+              className="inline-flex gap-2 items-center"
               exit={{ opacity: 0, y: -8 }}
               initial={{ opacity: 0, y: 8 }}
               transition={{
@@ -59,7 +59,7 @@ export function SyncToggleButton({ isSynced, onToggle }: SyncToggleButtonProps) 
               {t.hero.syncing}
               <motion.span
                 animate={{ opacity: [1, 0.3, 1] }}
-                className="h-1.5 w-1.5 rounded-full bg-white"
+                className="rounded-full bg-white h-1.5 w-1.5"
                 transition={{ repeat: Infinity, duration: 1.2, ease: 'easeInOut' }}
               />
             </motion.span>
@@ -67,7 +67,7 @@ export function SyncToggleButton({ isSynced, onToggle }: SyncToggleButtonProps) 
             <motion.span
               key="enable"
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2"
+              className="inline-flex gap-2 items-center"
               exit={{ opacity: 0, y: -8 }}
               initial={{ opacity: 0, y: 8 }}
               transition={{

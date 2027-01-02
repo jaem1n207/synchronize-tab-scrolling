@@ -48,7 +48,7 @@ export function LanguageToggle() {
             data-umami-event-locale={loc}
             onSelect={() => setLocale(loc)}
           >
-            <span className="min-w-8 font-mono text-xs text-muted-foreground">
+            <span className="text-xs text-muted-foreground font-mono min-w-8">
               {LOCALE_SHORT_LABEL[loc]}
             </span>
             <span>{LOCALE_DISPLAY_NAMES[loc]}</span>

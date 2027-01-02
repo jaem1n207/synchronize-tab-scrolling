@@ -50,7 +50,7 @@ export function ErrorNotification({
         <motion.div
           animate={motionVariants.slideDown.animate}
           aria-live="polite"
-          className={`flex items-center gap-3 rounded-lg border py-2 px-3 shadow-sm ${severityStyles[error.severity]}`}
+          className={`px-3 py-2 border rounded-lg flex gap-3 shadow-sm items-center ${severityStyles[error.severity]}`}
           exit={motionVariants.slideDown.exit}
           initial={motionVariants.slideDown.initial}
           role="alert"
@@ -63,7 +63,7 @@ export function ErrorNotification({
             <p className="text-sm font-medium">{error.message}</p>
             {error.action && (
               <button
-                className="mt-2 text-sm font-medium underline hover:no-underline focus:outline-none focus:ring-2 focus:ring-offset-2"
+                className="text-sm font-medium mt-2 underline focus:outline-none hover:no-underline focus:ring-2 focus:ring-offset-2"
                 type="button"
                 onClick={error.action.handler}
               >
@@ -73,7 +73,7 @@ export function ErrorNotification({
           </div>
           <button
             aria-label="Dismiss notification"
-            className="text-current opacity-60 hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-offset-2 cursor-pointer"
+            className="text-current opacity-60 cursor-pointer focus:outline-none hover:opacity-100 focus:ring-2 focus:ring-offset-2"
             type="button"
             onClick={onDismiss}
           >

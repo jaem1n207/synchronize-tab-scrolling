@@ -57,7 +57,7 @@ export function SyncControlButtons({
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div aria-label={t('syncControls')} className="flex items-center gap-2" role="group">
+      <div aria-label={t('syncControls')} className="flex gap-2 items-center" role="group">
         {!isActive ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -73,9 +73,9 @@ export function SyncControlButtons({
                 onClick={onStart}
                 onKeyDown={(e) => handleKeyDown(e, onStart, !canStart)}
               >
-                <IconPlay aria-hidden="true" className="w-4 h-4" />
+                <IconPlay aria-hidden="true" className="h-4 w-4" />
                 {t('startSync')}
-                <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+                <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
                   <Kbd>{modKey}</Kbd>
                   <Kbd>S</Kbd>
                 </div>
@@ -98,9 +98,9 @@ export function SyncControlButtons({
             onClick={onStop}
             onKeyDown={(e) => handleKeyDown(e, onStop, isSyncMutationPending)}
           >
-            <IconSquare aria-hidden="true" className="w-4 h-4" />
+            <IconSquare aria-hidden="true" className="h-4 w-4" />
             {isStopping ? t('stoppingSynchronization') : t('stopSync')}
-            <div className="flex items-center gap-0.5 text-xs text-muted-foreground">
+            <div className="text-xs text-muted-foreground flex gap-0.5 items-center">
               <Kbd>{modKey}</Kbd>
               <Kbd>S</Kbd>
             </div>
@@ -119,7 +119,7 @@ export function SyncControlButtons({
                 onClick={onResync}
                 onKeyDown={(e) => handleKeyDown(e, onResync, isSyncMutationPending)}
               >
-                <IconRefreshCw aria-hidden="true" className="w-4 h-4" />
+                <IconRefreshCw aria-hidden="true" className="h-4 w-4" />
               </Button>
             </TooltipTrigger>
             <TooltipContent>

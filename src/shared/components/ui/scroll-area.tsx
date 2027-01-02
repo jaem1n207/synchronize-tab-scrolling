@@ -19,7 +19,7 @@ function ScrollArea({ ref, className, children, ...props }: ScrollAreaProps) {
       className={cn('relative overflow-hidden', className)}
       {...props}
     >
-      <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
+      <ScrollAreaPrimitive.Viewport className="rounded-[inherit] h-full w-full">
         {children}
       </ScrollAreaPrimitive.Viewport>
       <ScrollBar />
@@ -40,15 +40,15 @@ function ScrollBar({ ref, className, orientation = 'vertical', ...props }: Scrol
     <ScrollAreaPrimitive.ScrollAreaScrollbar
       ref={ref}
       className={cn(
-        'flex touch-none select-none transition-colors',
-        orientation === 'vertical' && 'h-full w-2.5 border-l border-l-transparent p-[1px]',
-        orientation === 'horizontal' && 'h-2.5 flex-col border-t border-t-transparent p-[1px]',
+        'flex select-none transition-colors touch-none',
+        orientation === 'vertical' && 'p-[1px] border-l border-l-transparent h-full w-2.5',
+        orientation === 'horizontal' && 'p-[1px] border-t border-t-transparent flex-col h-2.5',
         className,
       )}
       orientation={orientation}
       {...props}
     >
-      <ScrollAreaPrimitive.ScrollAreaThumb className="relative flex-1 rounded-full bg-border" />
+      <ScrollAreaPrimitive.ScrollAreaThumb className="rounded-full bg-border flex-1 relative" />
     </ScrollAreaPrimitive.ScrollAreaScrollbar>
   );
 }

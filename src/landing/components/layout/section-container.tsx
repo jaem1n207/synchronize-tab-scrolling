@@ -22,7 +22,7 @@ export function SectionContainer({ id, className, children }: SectionContainerPr
         stiffness: 100,
         damping: 25,
       }}
-      className={cn('mx-auto max-w-6xl px-4 py-20 md:py-28', className)}
+      className={cn('mx-auto px-4 py-20 max-w-6xl md:py-28', className)}
     >
       {children}
     </motion.section>

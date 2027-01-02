@@ -67,7 +67,7 @@ function Command({ ref, className, ...props }: CommandProps) {
         <CommandPrimitive
           ref={ref}
           className={cn(
-            'flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground',
+            'text-popover-foreground rounded-md bg-popover flex flex-col h-full w-full overflow-hidden',
             className,
           )}
           {...props}
@@ -81,8 +81,8 @@ Command.displayName = CommandPrimitive.displayName;
 const CommandDialog = ({ children, ...props }: DialogProps) => {
   return (
     <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0 shadow-lg">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+      <DialogContent className="p-0 shadow-lg overflow-hidden">
+        <Command className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group]]:px-2 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
           {children}
         </Command>
       </DialogContent>
@@ -99,12 +99,12 @@ export interface CommandInputProps extends React.ComponentPropsWithoutRef<
 function CommandInput({ ref, className, ...props }: CommandInputProps) {
   return (
     // eslint-disable-next-line react/no-unknown-property
-    <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
-      <IconSearch className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+    <div className="px-3 border-b flex items-center" cmdk-input-wrapper="">
+      <IconSearch className="mr-2 opacity-50 shrink-0 h-4 w-4" />
       <CommandPrimitive.Input
         ref={ref}
         className={cn(
-          'flex h-11 w-full rounded-md bg-transparent py-3 text-sm outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+          'text-sm py-3 outline-none rounded-md bg-transparent flex h-11 w-full placeholder:text-muted-foreground disabled:opacity-50 disabled:cursor-not-allowed',
           className,
         )}
         {...props}
@@ -126,7 +126,7 @@ function CommandList({ ref, className, ...props }: CommandListProps) {
     <CommandPrimitive.List
       ref={ref}
       className={cn(
-        'max-h-[300px] overflow-y-auto overflow-x-hidden rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+        'outline-none rounded-md max-h-[300px] overflow-x-hidden overflow-y-auto focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         className,
       )}
       {...props}
@@ -143,7 +143,7 @@ export interface CommandEmptyProps extends React.ComponentPropsWithoutRef<
 }
 
 function CommandEmpty({ ref, ...props }: CommandEmptyProps) {
-  return <CommandPrimitive.Empty ref={ref} className="py-6 text-center text-sm" {...props} />;
+  return <CommandPrimitive.Empty ref={ref} className="text-sm py-6 text-center" {...props} />;
 }
 
 CommandEmpty.displayName = CommandPrimitive.Empty.displayName;
@@ -159,7 +159,7 @@ function CommandGroup({ ref, className, ...props }: CommandGroupProps) {
     <CommandPrimitive.Group
       ref={ref}
       className={cn(
-        'overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground',
+        'text-foreground p-1 overflow-hidden [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5',
         className,
       )}
       {...props}
@@ -179,7 +179,7 @@ function CommandSeparator({ ref, className, ...props }: CommandSeparatorProps) {
   return (
     <CommandPrimitive.Separator
       ref={ref}
-      className={cn('-mx-1 h-px bg-border', className)}
+      className={cn('bg-border h-px -mx-1', className)}
       {...props}
     />
   );
@@ -311,7 +311,7 @@ function CommandItem({
     <CommandPrimitive.Item
       ref={setItemRef}
       className={cn(
-        'relative flex cursor-default gap-2 select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none data-[disabled=true]:cursor-not-allowed data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+        'text-sm px-2 py-1.5 outline-none rounded-sm flex gap-2 cursor-default select-none items-center relative data-[selected=true]:text-accent-foreground data-[selected=true]:bg-accent data-[disabled=true]:opacity-50 [&_svg]:shrink-0 [&_svg]:size-4 data-[disabled=true]:cursor-not-allowed [&_svg]:pointer-events-none',
         className,
       )}
       disabled={disabled}
@@ -322,7 +322,7 @@ function CommandItem({
       {isIndicatorActive && (
         <motion.span
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-sm bg-foreground"
+          className="rounded-r-sm bg-foreground w-1 pointer-events-none bottom-1.5 left-0 top-1.5 absolute"
           data-layout-id={COMMAND_ITEM_INDICATOR_LAYOUT_ID}
           data-motion-mode={indicatorMotionMode}
           data-slot="command-item-leading-indicator"
@@ -340,7 +340,7 @@ CommandItem.displayName = CommandPrimitive.Item.displayName;
 const CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
   return (
     <span
-      className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)}
+      className={cn('text-xs text-muted-foreground tracking-widest ml-auto', className)}
       {...props}
     />
   );

@@ -716,7 +716,7 @@ function renderToast() {
       {suggestionCleanupDegraded && (
         <div
           aria-live="polite"
-          className="fixed bottom-6 right-6 z-[2147483647] max-w-sm rounded-lg border border-amber-500/40 bg-background/95 p-4 text-sm text-foreground shadow-2xl"
+          className="text-sm text-foreground p-4 border border-amber-500/40 rounded-lg bg-background/95 max-w-sm shadow-2xl bottom-6 right-6 fixed z-[2147483647]"
           role="status"
         >
           {t('syncSuggestionCleanupRetrying')}

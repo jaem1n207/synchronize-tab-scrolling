@@ -55,17 +55,17 @@ export function TrustSection() {
 
   return (
     <SectionContainer>
-      <h2 className="mb-10 text-center text-2xl font-bold text-foreground md:text-3xl">
+      <h2 className="text-2xl text-foreground font-bold mb-10 text-center md:text-3xl">
         {t.trust.title}
       </h2>
 
-      <div className="flex flex-wrap justify-center gap-3">
+      <div className="flex flex-wrap gap-3 justify-center">
         {TRUST_BADGES.map((badge, i) => {
           const Icon = badge.icon;
           return (
             <motion.div
               key={badge.key}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-2 text-sm text-foreground"
+              className="text-sm text-foreground px-4 py-2 border border-border rounded-full bg-muted inline-flex gap-2 items-center"
               initial={{ opacity: 0, scale: 0.9 }}
               transition={{
                 duration: ANIMATION_DURATIONS.slow,
@@ -75,23 +75,23 @@ export function TrustSection() {
               viewport={{ once: true, margin: '-40px' }}
               whileInView={{ opacity: 1, scale: 1 }}
             >
-              <Icon className="size-4 shrink-0" />
+              <Icon className="shrink-0 size-4" />
               <span>{t.trust.badges[badge.key]}</span>
             </motion.div>
           );
         })}
       </div>
 
-      <div className="mt-10 flex flex-col items-center gap-3">
-        <p className="text-center text-sm text-muted-foreground">{t.trust.browsers}</p>
-        <div className="flex items-center gap-3">
+      <div className="mt-10 flex flex-col gap-3 items-center">
+        <p className="text-sm text-muted-foreground text-center">{t.trust.browsers}</p>
+        <div className="flex gap-3 items-center">
           {BROWSER_ICONS.map((browser) => {
             const Icon = browser.icon;
             return (
               <Icon
                 key={browser.label}
                 aria-label={browser.label}
-                className="size-6 opacity-60 transition-opacity hover:opacity-100"
+                className="opacity-60 size-6 transition-opacity hover:opacity-100"
               />
             );
           })}

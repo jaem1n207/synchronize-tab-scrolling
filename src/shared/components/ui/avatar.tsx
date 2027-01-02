@@ -12,7 +12,7 @@ function Avatar({ ref, className, ...props }: AvatarProps) {
   return (
     <AvatarPrimitive.Root
       ref={ref}
-      className={cn('relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full', className)}
+      className={cn('rounded-full flex shrink-0 h-10 w-10 relative overflow-hidden', className)}
       {...props}
     />
   );
@@ -29,7 +29,7 @@ function AvatarImage({ ref, className, ...props }: AvatarImageProps) {
   return (
     <AvatarPrimitive.Image
       ref={ref}
-      className={cn('aspect-square h-full w-full', className)}
+      className={cn('h-full w-full aspect-square', className)}
       {...props}
     />
   );
@@ -47,7 +47,7 @@ function AvatarFallback({ ref, className, ...props }: AvatarFallbackProps) {
     <AvatarPrimitive.Fallback
       ref={ref}
       className={cn(
-        'flex h-full w-full items-center justify-center rounded-full bg-muted',
+        'rounded-full bg-muted flex h-full w-full items-center justify-center',
         className,
       )}
       {...props}

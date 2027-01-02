@@ -57,17 +57,17 @@ function ActiveTabRow({ tab }: { tab: PopupActiveManualSyncSnapshot['tabs'][numb
 
   if (tab.availability === 'unavailable') {
     return (
-      <li className="flex min-w-0 items-center gap-3 rounded-lg border bg-muted/20 px-3 py-2.5">
+      <li className="px-3 py-2.5 border rounded-lg bg-muted/20 flex gap-3 min-w-0 items-center">
         <div
           aria-hidden="true"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground"
+          className="text-muted-foreground rounded-md bg-muted flex shrink-0 h-8 w-8 items-center justify-center"
         >
           <IconFileQuestion className="h-4 w-4" />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="flex-1 min-w-0">
           <p className="text-sm font-medium">{t('activeSyncTabUnavailable')}</p>
-          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
-            <span aria-hidden="true" className={`h-2 w-2 rounded-full ${statusTone}`} />
+          <p className="text-xs text-muted-foreground mt-0.5 flex gap-1.5 items-center">
+            <span aria-hidden="true" className={`rounded-full h-2 w-2 ${statusTone}`} />
             {getConnectionLabel(tab.connectionStatus)}
           </p>
         </div>
@@ -76,26 +76,26 @@ function ActiveTabRow({ tab }: { tab: PopupActiveManualSyncSnapshot['tabs'][numb
   }
 
   return (
-    <li className="flex min-w-0 items-center gap-3 rounded-lg border bg-background px-3 py-2.5">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
+    <li className="px-3 py-2.5 border rounded-lg bg-background flex gap-3 min-w-0 items-center">
+      <div className="rounded-md bg-muted flex shrink-0 h-8 w-8 items-center justify-center overflow-hidden">
         {tab.favIconUrl === undefined ? (
-          <span aria-hidden="true" className="text-xs font-semibold text-muted-foreground">
+          <span aria-hidden="true" className="text-xs text-muted-foreground font-semibold">
             ?
           </span>
         ) : (
           <img alt="" className="h-5 w-5 object-contain" src={tab.favIconUrl} />
         )}
       </div>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium" title={tab.title}>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium truncate" title={tab.title}>
           {tab.title}
         </p>
-        <div className="mt-1 flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
-          <span className="rounded-full border bg-muted/40 px-2 py-0.5">
+        <div className="text-xs text-muted-foreground mt-1 flex gap-2 min-w-0 items-center">
+          <span className="px-2 py-0.5 border rounded-full bg-muted/40">
             {getLocationLabel(tab.location)}
           </span>
-          <span className="flex min-w-0 items-center gap-1.5">
-            <span aria-hidden="true" className={`h-2 w-2 shrink-0 rounded-full ${statusTone}`} />
+          <span className="flex gap-1.5 min-w-0 items-center">
+            <span aria-hidden="true" className={`rounded-full shrink-0 h-2 w-2 ${statusTone}`} />
             {getConnectionLabel(tab.connectionStatus)}
           </span>
         </div>
@@ -110,7 +110,7 @@ function ShortcutGuidance({
 }: Pick<ActiveSyncSessionProps, 'shortcut' | 'onOpenShortcutSettings'>) {
   if (shortcut.status === 'assigned') {
     return (
-      <p className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2.5 text-sm text-foreground">
+      <p className="text-sm text-foreground px-3 py-2.5 border border-primary/20 rounded-lg bg-primary/5">
         {t('activeSyncAddInstruction', shortcut.label)}
       </p>
     );
@@ -124,16 +124,16 @@ function ShortcutGuidance({
         : t('loading');
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-amber-700/30 bg-amber-50 px-3 py-2.5 text-amber-950 dark:border-amber-400/40 dark:bg-amber-950/30 dark:text-amber-100">
-      <p aria-atomic="true" aria-live="polite" className="flex min-w-0 items-start gap-2 text-sm">
+    <div className="text-amber-950 px-3 py-2.5 border border-amber-700/30 rounded-lg bg-amber-50 flex gap-3 items-center justify-between dark:text-amber-100 dark:border-amber-400/40 dark:bg-amber-950/30">
+      <p aria-atomic="true" aria-live="polite" className="text-sm flex gap-2 min-w-0 items-start">
         {shortcut.status === 'loading' ? null : (
-          <IconAlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
+          <IconAlertTriangle aria-hidden="true" className="mt-0.5 shrink-0 h-4 w-4" />
         )}
         <span>{message}</span>
       </p>
       {shortcut.status === 'loading' ? null : (
         <Button
-          className="h-8 shrink-0 px-2.5 text-xs"
+          className="text-xs px-2.5 shrink-0 h-8"
           size="sm"
           type="button"
           variant="outline"
@@ -166,7 +166,7 @@ export function ActiveSyncSession({
   return (
     <section
       aria-labelledby="active-sync-heading"
-      className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden"
+      className="flex flex-1 flex-col gap-3 min-h-0 overflow-hidden"
     >
       <header className="space-y-1">
         <h2 className="text-base font-semibold" id="active-sync-heading">
@@ -181,14 +181,14 @@ export function ActiveSyncSession({
 
       {warning === 'cleanup-incomplete' ? (
         <p
-          className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-foreground"
+          className="text-sm text-foreground px-3 py-2 border border-destructive/30 rounded-lg bg-destructive/5"
           role="alert"
         >
           {t('syncCleanupIncomplete')}
         </p>
       ) : null}
 
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div className="overscroll-contain flex-1 min-h-0 overflow-y-auto">
         <h3 className="sr-only" id="active-sync-tabs-heading">
           {t('activeSyncTabsHeading')}
         </h3>
@@ -199,9 +199,9 @@ export function ActiveSyncSession({
         </ul>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">{t('activeSyncEditNotice')}</p>
+      <p className="text-xs text-muted-foreground leading-relaxed">{t('activeSyncEditNotice')}</p>
 
-      <div aria-label={t('syncControls')} className="flex shrink-0 justify-end gap-2" role="group">
+      <div aria-label={t('syncControls')} className="flex shrink-0 gap-2 justify-end" role="group">
         {hasConnectionFailure ? (
           <Button
             aria-busy={isReconnecting ? true : undefined}

@@ -15,13 +15,13 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div aria-live="polite" className="inline-flex items-center text-xs font-medium">
+    <div aria-live="polite" className="text-xs font-medium inline-flex items-center">
       <AnimatePresence initial={false} mode="wait">
         {state === 'synced' && (
           <motion.span
             key="synced"
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-1.5 text-green-700 dark:text-green-400"
+            className="text-green-700 inline-flex gap-1.5 items-center dark:text-green-400"
             exit={{ opacity: 0, scale: 0.9 }}
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{
@@ -29,15 +29,15 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
               ease: EASING_FUNCTIONS.easeOut,
             }}
           >
-            <span className="relative flex h-2 w-2">
+            <span className="flex h-2 w-2 relative">
               <motion.span
                 animate={reduceMotion ? {} : { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-                className="absolute inset-0 rounded-full bg-green-500/50"
+                className="rounded-full bg-green-500/50 inset-0 absolute"
                 transition={
                   reduceMotion ? {} : { repeat: Infinity, duration: 2, ease: 'easeInOut' }
                 }
               />
-              <span className="relative h-2 w-2 rounded-full bg-green-500" />
+              <span className="rounded-full bg-green-500 h-2 w-2 relative" />
             </span>
             {t.hero.synced}
           </motion.span>
@@ -47,7 +47,7 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
           <motion.span
             key="adjusting"
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400"
+            className="text-amber-600 inline-flex gap-1.5 items-center dark:text-amber-400"
             exit={{ opacity: 0, scale: 0.9 }}
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{
@@ -55,15 +55,15 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
               ease: EASING_FUNCTIONS.easeOut,
             }}
           >
-            <span className="relative flex h-2 w-2">
+            <span className="flex h-2 w-2 relative">
               <motion.span
                 animate={reduceMotion ? {} : { scale: [1, 1.4, 1], opacity: [1, 0.6, 1] }}
-                className="absolute inset-0 rounded-full bg-amber-500/50"
+                className="rounded-full bg-amber-500/50 inset-0 absolute"
                 transition={
                   reduceMotion ? {} : { repeat: Infinity, duration: 1.2, ease: 'easeInOut' }
                 }
               />
-              <span className="relative h-2 w-2 rounded-full bg-amber-500" />
+              <span className="rounded-full bg-amber-500 h-2 w-2 relative" />
             </span>
             {t.hero.adjusting}
           </motion.span>
@@ -73,7 +73,7 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
           <motion.span
             key="not-synced"
             animate={{ opacity: 1, scale: 1 }}
-            className="inline-flex items-center gap-1.5 text-muted-foreground"
+            className="text-muted-foreground inline-flex gap-1.5 items-center"
             exit={{ opacity: 0, scale: 0.9 }}
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{
@@ -81,7 +81,7 @@ export function SyncStatusBadge({ state }: SyncStatusBadgeProps) {
               ease: EASING_FUNCTIONS.easeOut,
             }}
           >
-            <span className="h-2 w-2 rounded-full bg-muted-foreground/40" />
+            <span className="rounded-full bg-muted-foreground/40 h-2 w-2" />
             {t.hero.notSynced}
           </motion.span>
         )}

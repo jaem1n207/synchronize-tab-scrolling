@@ -54,25 +54,25 @@ export function Header() {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 z-50 w-full transition-all duration-300',
+        'w-full transition-all duration-300 left-0 top-0 fixed z-50',
         scrolled ? 'border-b border-border bg-background/80 backdrop-blur-lg' : 'bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <div className="mx-auto px-4 flex h-16 max-w-6xl items-center justify-between">
         <button
-          className="flex items-center gap-2 rounded-md text-foreground font-bold tracking-tight bg-transparent border-none cursor-pointer p-0 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="text-foreground tracking-tight font-bold p-0 rounded-md border-none bg-transparent flex gap-2 cursor-pointer ring-offset-background items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           type="button"
           onClick={() => window.scrollTo({ top: 0 })}
         >
-          <span className="md:hidden text-lg">STS</span>
-          <span className="hidden md:inline text-base">Synchronize Tab Scrolling</span>
+          <span className="text-lg md:hidden">STS</span>
+          <span className="text-base hidden md:inline">Synchronize Tab Scrolling</span>
         </button>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main navigation" className="gap-6 hidden items-center md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
-              className="rounded-md text-sm font-medium text-muted-foreground ring-offset-background transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="text-sm text-muted-foreground font-medium rounded-md ring-offset-background transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               href={link.href}
             >
               {link.label}
@@ -80,11 +80,11 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex gap-1 items-center">
           <LanguageToggle />
           <ThemeToggle />
 
-          <div className="hidden md:block ml-2">
+          <div className="ml-2 hidden md:block">
             <InstallButtons position="header" variant="compact" />
           </div>
 
@@ -105,23 +105,23 @@ export function Header() {
         {mobileOpen && (
           <motion.div
             animate={{ opacity: 1, height: 'auto' }}
-            className="overflow-hidden border-b border-border bg-background md:hidden"
+            className="border-b border-border bg-background overflow-hidden md:hidden"
             exit={{ opacity: 0, height: 0 }}
             initial={{ opacity: 0, height: 0 }}
             transition={{ duration: ANIMATION_DURATIONS.normal }}
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 py-4">
+            <nav aria-label="Mobile navigation" className="px-4 py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  className="rounded-md px-3 py-2.5 text-sm font-medium text-muted-foreground ring-offset-background transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="text-sm text-muted-foreground font-medium px-3 py-2.5 rounded-md ring-offset-background transition-colors hover:text-foreground focus-visible:outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                   href={link.href}
                   onClick={closeMobile}
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="pt-3 pb-1">
+              <div className="pb-1 pt-3">
                 <InstallButtons position="header" variant="hero" />
               </div>
             </nav>

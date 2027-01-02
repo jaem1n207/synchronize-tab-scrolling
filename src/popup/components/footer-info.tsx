@@ -6,16 +6,16 @@ export function FooterInfo() {
   const { modKey } = useModifierKey();
 
   return (
-    <div className="flex items-center justify-center gap-4 text-xs text-muted-foreground px-2 py-1.5 border-t">
-      <div className="flex items-center gap-1.5">
+    <div className="text-xs text-muted-foreground px-2 py-1.5 border-t flex gap-4 items-center justify-center">
+      <div className="flex gap-1.5 items-center">
         <span>{t('footerActions')}</span>
         <Kbd>{modKey}K</Kbd>
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex gap-1.5 items-center">
         <span>{t('footerStartStop')}</span>
         <Kbd>{modKey}S</Kbd>
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex gap-1.5 items-center">
         <span>{t('footerSelect')}</span>
         <Kbd>Enter</Kbd>
       </div>
